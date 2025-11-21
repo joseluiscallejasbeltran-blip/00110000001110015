@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Control de Entrega de Mercancías de Marcelo T.</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- import map for esm.sh libs -->
+  <script type="importmap">
+  {
+    "imports": {
+      "jspdf": "https://esm.sh/jspdf@2.5.1",
+      "signature_pad": "https://esm.sh/signature_pad@4.0.0"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="splash" class="splash">
+    <div class="splash-inner">
+      <img src="/LOGO DSC MARCA REGISTRADA (1).png" alt="logo" class="splash-logo" />
+      <div class="splash-text">Cargando...</div>
+    </div>
+  </div>
+
+  <div id="app">
+    <header>
+      <h1>Control de Entrega de Mercancías — Marcelo T.</h1>
+    </header>
+
+    <main>
+      <section class="row">
+        <label class="switch">
+          <span>Entrega de Mercancía</span>
+          <select id="entregaSelect" aria-label="Entrega de Mercancía">
+            <option value="no">No</option>
+            <option value="si">Sí</option>
+          </select>
+        </label>
+      </section>
+
+      <section id="itemsSection" class="hidden">
+        <div class="items-header">
+          <strong>Seleccione artículos y agregue unidades</strong>
+          <button id="addAllZero" class="small">Limpiar cantidades</button>
+        </div>
+
+        <div id="itemsList" class="items-list"></div>
+      </section>
+
+      <!-- Quantity modal -->
+      <div id="qtyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="qtyModalTitle">
+        <div class="modal-content">
+          <h3 id="qtyModalTitle">Cantidad</h3>
+          <div id="qtyModalLabel" class="modal-item-label"></div>
+          <input id="modalQtyInput" type="number" min="0" inputmode="numeric" pattern="[0-9]*" placeholder="" />
+          <div class="modal-actions">
+            <button id="modalCancel" class="small">Cancelar</button>
+            <button id="modalSave" class="primary">Guardar</button>
+          </div>
+        </div>
+      </div>
+
+      <section id="controls" class="hidden">
+        <div class="controls-row">
+          <label>Cliente:
+            <input id="cliente" value="Marcelo T." />
+          </label>
+          <label>Fecha:
+            <input id="fecha" type="date" />
+          </label>
+          <label>Hora:
+            <input id="hora" type="time" />
+          </label>
+        </div>
+
+        <div class="signature-box">
+          <div class="sig-header">
+            <span>Firma (receptor) — Firme con el dedo/ratón</span>
+            <button id="clearSig" class="small">Borrar</button>
+          </div>
+          <canvas id="signaturePad"></canvas>
+        </div>
+
+        <div class="signature-box">
+          <div class="sig-header">
+            <span>Firma (quien entrega) — Firme con el dedo/ratón</span>
+            <button id="clearSig2" class="small">Borrar</button>
+          </div>
+          <canvas id="signaturePad2"></canvas>
+        </div>
+
+        <div class="actions">
+          <button id="finalizar" class="primary">Finalizar entrega y generar PDF</button>
+          <a id="downloadLink" class="hidden" download="control_entrega_marcelo_t.pdf">Descargar PDF</a>
+        </div>
+      </section>
+
+      <section id="notice" class="note">
+        Al generar el PDF se incluirá la firma. Luego descargue el PDF desde el botón "Descargar PDF".
+      </section>
+    </main>
+
+    <footer>
+      <small>Diseñado para uso rápido en dispositivos móviles y escritorio.</small>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
